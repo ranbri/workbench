@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Personal data — created locally on first run, never committed
+data/
+uploads/
+
+# Runtime
+workbench.log
+*.log
+
+# Built macOS launcher bundle (build it with ./build.sh)
+Start Workbench.app/
+
+# OS
+.DS_Store

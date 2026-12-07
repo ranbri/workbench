@@ -1,0 +1,11 @@
+{
+  "name": "Deep Sea",
+  "glow": true,
+  "colors": {
+    "bg": "#050b14",
+    "surface": "#0d1a28",
+    "ink": "#dcf4f2",
+    "accent": "#2fd4c0",
+    "accent2": "#5b8cff"
+  }
+}

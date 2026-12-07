@@ -1,0 +1,15 @@
+{
+  "name": "workbench",
+  "version": "1.0.0",
+  "description": "Offline, LAN-hosted project log for personal projects. Instructables-style pages generated from importable project template files.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "adm-zip": "^0.5.14",
+    "express": "^4.19.2",
+    "multer": "^2.0.0"
+  }
+}

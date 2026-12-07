@@ -1,0 +1,29 @@
+{
+  "title": "Smart Home: Motion-Triggered Hallway Light",
+  "tagline": "Home Assistant automation with a cheap PIR sensor and a smart bulb, no hub subscription.",
+  "description": "Example template you can drag into the Import Template box on the homepage to see how an import turns into a full project page.\n\nReplace every field here with your own project's details, or hand a copy of this structure to Claude and ask it to fill one in for a specific project you describe.",
+  "status": "active",
+  "tags": ["home-assistant", "smart-home", "example"],
+  "coverImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUAAScY42YAAAAASUVORK5CYII=",
+  "materials": [
+    { "name": "PIR motion sensor (Zigbee)", "qty": "1", "notes": "Battery powered, mains-free placement", "link": "" },
+    { "name": "Smart bulb or plug", "qty": "1", "notes": "Whatever the hallway fixture already uses", "link": "" },
+    { "name": "Zigbee coordinator / dongle", "qty": "1", "notes": "Only needed if not already on the network", "link": "" }
+  ],
+  "steps": [
+    { "title": "Pair the sensor", "content": "Add the PIR sensor to the Zigbee network and confirm it reports motion events in Home Assistant's logbook." },
+    { "title": "Pair the bulb", "content": "Add the bulb the same way and confirm it can be toggled manually from the dashboard first." },
+    { "title": "Build the automation", "content": "Trigger: motion detected. Action: turn on bulb. Second automation, trigger: no motion for 5 minutes, action: turn off bulb. Here's the YAML if you'd rather paste it into Home Assistant directly than click through the UI:\n\n```yaml\nautomation:\n  - alias: Hallway light on motion\n    trigger:\n      platform: state\n      entity_id: binary_sensor.hallway_pir\n      to: \"on\"\n    action:\n      service: light.turn_on\n      target:\n        entity_id: light.hallway\n```" },
+    { "title": "Tune the timeout", "content": "Live with it for a few days and adjust the no-motion timeout so the light doesn't cut out mid-use or stay on too long." }
+  ],
+  "qa": [
+    { "question": "Why Zigbee instead of Wi-Fi for the sensor?", "answer": "Lower power draw for a battery device, and it keeps automation traffic off the Wi-Fi network entirely." }
+  ],
+  "notes": [
+    "This is example content bundled with Workbench so Import Template has something to try immediately - delete it once you've seen how it works."
+  ],
+  "links": [
+    { "label": "Home Assistant Zigbee integration docs", "url": "https://www.home-assistant.io/integrations/zha/" }
+  ],
+  "files": []
+}

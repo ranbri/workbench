@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "arduino-uno",
+    "name": "Arduino Uno (R3)",
+    "category": "Microcontroller boards",
+    "photo": "/catalog/arduino-uno/photo.jpg",
+    "pinout": "/catalog/arduino-uno/pinout.png",
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 2.0 (photo), CC BY-SA 4.0 (pinout)"
+  },
+  {
+    "slug": "esp32-devkit",
+    "name": "ESP32 DevKit",
+    "category": "Microcontroller boards",
+    "photo": "/catalog/esp32-devkit/photo.jpg",
+    "pinout": "/catalog/esp32-devkit/pinout.png",
+    "notes": "Official Espressif DevKitC pinout — 30/38-pin clones from other vendors can differ slightly.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "raspberry-pi-4",
+    "name": "Raspberry Pi 4 Model B",
+    "category": "Single-board computers",
+    "photo": "/catalog/raspberry-pi-4/photo.jpg",
+    "pinout": null,
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "pir-motion-sensor",
+    "name": "PIR Motion Sensor Module",
+    "category": "Sensors",
+    "photo": "/catalog/pir-motion-sensor/photo.jpg",
+    "pinout": null,
+    "notes": "Generic PIR module photo — if yours has HC-SR501 markings and dual trimpots, wiring is still just 3 pins (VCC/OUT/GND), but check the silkscreen order on your specific board.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "hc-sr04",
+    "name": "HC-SR04 Ultrasonic Distance Sensor",
+    "category": "Sensors",
+    "photo": "/catalog/hc-sr04/photo.jpg",
+    "pinout": null,
+    "notes": "4 pins (VCC, Trig, Echo, GND) are silkscreened directly on the board, visible in the photo.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "dht22",
+    "name": "DHT22 Temperature/Humidity Sensor",
+    "category": "Sensors",
+    "photo": "/catalog/dht22/photo.jpg",
+    "pinout": null,
+    "notes": "Breakout PCB is silkscreened \"+ out −\" next to the 3-pin header, visible in the photo.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "relay-module",
+    "name": "1-Channel 5V Relay Module",
+    "category": "Actuators & drivers",
+    "photo": "/catalog/relay-module/photo.jpg",
+    "pinout": null,
+    "notes": "Control header silkscreened \"S / + / −\" (signal/VCC/GND), visible in the photo. The COM/NO/NC screw-terminal side isn't labeled on every board and can vary by vendor.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "sg90-servo",
+    "name": "SG90 Micro Servo Motor",
+    "category": "Actuators & drivers",
+    "photo": "/catalog/sg90-servo/photo.jpg",
+    "pinout": null,
+    "notes": "Standard hobby-servo wire colors: orange = signal, red = +5V, brown = GND.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "slug": "oled-ssd1306",
+    "name": "SSD1306 OLED Display (I2C, 128x64)",
+    "category": "Displays",
+    "photo": "/catalog/oled-ssd1306/photo.jpg",
+    "pinout": null,
+    "notes": "Photo shows an Adafruit Feather-form-factor board using the same SSD1306 driver/resolution — bare 4-pin breakout boards look different. GND/VCC/SCL/SDA pin order varies between manufacturers, so no generic pinout is included — check your board's silkscreen.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "slug": "breadboard",
+    "name": "Solderless Breadboard",
+    "category": "Prototyping",
+    "photo": "/catalog/breadboard/photo.jpg",
+    "pinout": null,
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "slug": "piezo-buzzer",
+    "name": "Piezo Buzzer (5V)",
+    "category": "Actuators & drivers",
+    "photo": "/catalog/piezo-buzzer/photo.jpg",
+    "pinout": null,
+    "notes": "2 wires, polarity marked on the case (+ / red).",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 2.0 Germany"
+  },
+  {
+    "slug": "pushbutton",
+    "name": "Tactile Pushbutton Switch",
+    "category": "Prototyping",
+    "photo": "/catalog/pushbutton/photo.jpg",
+    "pinout": null,
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0 / GFDL 1.2"
+  },
+  {
+    "slug": "potentiometer",
+    "name": "Rotary Potentiometer (10K)",
+    "category": "Prototyping",
+    "photo": "/catalog/potentiometer/photo.jpg",
+    "pinout": null,
+    "notes": "3 terminals (2 outer + 1 wiper/middle) — exact left-to-right order varies by part, check your datasheet.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 2.5 / CC BY-SA 3.0 / GFDL"
+  },
+  {
+    "slug": "battery-9v",
+    "name": "9V Battery + Snap Clip",
+    "category": "Power",
+    "photo": "/catalog/battery-9v/photo.jpg",
+    "pinout": null,
+    "notes": "2 wires: red = +, black = −.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "slug": "led-5mm",
+    "name": "5mm LED",
+    "category": "Prototyping",
+    "photo": "/catalog/led-5mm/photo.jpg",
+    "pinout": "/catalog/led-5mm/pinout.svg",
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "Public domain (photo), Public domain (pinout diagram)"
+  },
+  {
+    "slug": "resistor",
+    "name": "Resistor (assorted values)",
+    "category": "Prototyping",
+    "photo": "/catalog/resistor/photo.png",
+    "pinout": null,
+    "notes": "Non-polarized 2-lead device — no pin layout applies.",
+    "source": "Wikimedia Commons",
+    "license": "Public domain"
+  },
+  {
+    "slug": "l298n",
+    "name": "L298N Motor Driver (IC)",
+    "category": "Actuators & drivers",
+    "photo": "/catalog/l298n/photo.jpg",
+    "pinout": null,
+    "notes": "Photo shows the bare L298 driver IC used on common L298N breakout boards — no real photo of the full carrier board (with screw terminals) was found. Breakout-board pin layouts vary too much between vendors for a generic pinout.",
+    "source": "Wikimedia Commons",
+    "license": "Free Art License / GFDL 1.2"
+  },
+  {
+    "slug": "zigbee-bulb",
+    "name": "Zigbee Smart Bulb (E27)",
+    "category": "Smart home",
+    "photo": "/catalog/zigbee-bulb/photo.jpg",
+    "pinout": null,
+    "notes": "Standard E27 screw base — no pin layout applies.",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 4.0"
+  },
+  {
+    "slug": "jumper-wires",
+    "name": "Jumper Wires (M-M)",
+    "category": "Prototyping",
+    "photo": "/catalog/jumper-wires/photo.jpg",
+    "pinout": null,
+    "notes": "",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 2.0"
+  }
+]

@@ -1,0 +1,1226 @@
+/* ============ Fonts (self-hosted, fully offline) ============ */
+@font-face { font-family: "Plex Sans"; src: url("../fonts/plex-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("../fonts/plex-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("../fonts/plex-sans-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("../fonts/plex-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("../fonts/orbitron-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("../fonts/orbitron-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+/* ============ Tokens — Cyberpunk-style neon, dark is the native register.
+   --orange kept as the variable name for the primary accent (touched by
+   nearly every rule below) but its value is violet/purple, not orange —
+   renaming every usage site wasn't worth the diff for a recolor. */
+:root {
+  --bg: #060309;
+  --surface: #0c0714;
+  --surface-raised: #130c1e;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --ink: #f1eefc;
+  --ink-dim: #9d95b8;
+  --ink-faint: #5f5878;
+  --orange: #9b4dff;
+  --orange-dim: #6a2fc4;
+  --cyan: #2be9ff;
+  --flow: #39ff9e;
+  --amber: #ffcf5c;
+  --green: #5fcf82;
+  --muted-led: #55606b;
+  --danger: #ff3d6e;
+  --glow-hover: 0 0 0 1px var(--line-strong), 0 10px 28px -12px rgba(0, 0, 0, 0.7);
+  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --font-display: "Plex Sans", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Plex Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hud: "Orbitron", var(--font-display);
+  /* Deliberately its own token, never touched by a skin block or by a
+     custom theme's fonts.display (see body{} below and theme.js's
+     applyCustomTheme()) — a theme's display font is documented as being
+     for "headlines and the wordmark" only, but body{} used to inherit
+     --font-display directly, so a decorative/pixel display font (e.g. a
+     Pip-Boy theme's VT323) silently applied to every paragraph too,
+     hurting legibility even though the theme's actual text *color* had
+     plenty of contrast. Body text now always stays on a normal,
+     dense-text-safe font regardless of what a theme picks for headings. */
+  --font-body: "Plex Sans", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Light — the same system, inverted lightness. Neon glow is a dark-canvas
+   effect (it doesn't read against a light background), so light mode keeps
+   the same shapes/borders/stripes with deepened, solid — not blurred-glow —
+   cyan/violet. Cool light-gray canvas, never warm/cream. */
+:root[data-theme="light"] {
+  --bg: #e9e7ee;
+  --surface: #f3f1f7;
+  --surface-raised: #ffffff;
+  --line: rgba(20, 8, 28, 0.16);
+  --line-strong: rgba(20, 8, 28, 0.4);
+  --ink: #150c1f;
+  --ink-dim: #564d6b;
+  --ink-faint: #857c99;
+  --orange: #7a1fe0;
+  --orange-dim: #5c17ad;
+  --cyan: #0a8fa0;
+  --flow: #0f9f6e;
+  --amber: #a9740a;
+  --green: #2f8a52;
+  --muted-led: #9aa1a8;
+  --danger: #c53a5d;
+  --glow-hover: 0 0 0 1px var(--line-strong), 0 10px 24px -12px rgba(20, 8, 28, 0.22);
+}
+
+/* ============ Skin: Lab Notebook — the original electronics-notebook look
+   (copper/teal, IBM Plex), offered as a selectable alternative to Cyberpunk
+   via the skin picker, for whenever the neon look gets old. Same shapes/
+   components as Cyberpunk (rounded corners, gauges, hash-stripe headers) —
+   just muted colors and no neon glow, stripped further down in the
+   [data-skin="labnotebook"] override block below. */
+:root[data-skin="labnotebook"] {
+  --bg: #10161d;
+  --surface: #1a232c;
+  --surface-raised: #212c37;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --ink: #e9e4d8;
+  --ink-dim: #9aa7b0;
+  --ink-faint: #667079;
+  --orange: #c97a3f;
+  --orange-dim: #8a5a34;
+  --cyan: #52a89f;
+  --flow: #7fb384;
+  --amber: #dcab4c;
+  --green: #7fb384;
+  --muted-led: #5b6570;
+  --danger: #c15b4a;
+  --font-hud: var(--font-display);
+  --glow-hover: 0 0 0 1px var(--line-strong), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+}
+:root[data-skin="labnotebook"][data-theme="light"] {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-raised: #fbf9f4;
+  --line: rgba(28, 20, 8, 0.14);
+  --line-strong: rgba(28, 20, 8, 0.3);
+  --ink: #201a10;
+  --ink-dim: #5c5142;
+  --ink-faint: #8a7f6e;
+  --orange: #a8622f;
+  --orange-dim: #7c4a24;
+  --cyan: #2f7d74;
+  --flow: #3f8a52;
+  --amber: #9c7115;
+  --green: #3f8a52;
+  --muted-led: #b6b0a2;
+  --danger: #b23b28;
+  --glow-hover: 0 0 0 1px var(--line-strong), 0 10px 24px -12px rgba(28, 20, 8, 0.16);
+}
+/* ============ Higher contrast (global accessibility toggle, any skin) ============
+   Re-derives dim/faint text and hairlines from whatever the active skin
+   already set --ink/--line-strong to, pulling them closer to full
+   strength — works uniformly across every built-in skin×theme
+   combination above without hand-tuning each one individually. Must come
+   after every :root skin/theme block above (equal specificity, source
+   order decides) to actually win. Custom themes are NOT covered by this
+   block — their equivalent properties are set as an *inline* style by
+   applyCustomTheme() in theme.js, which no stylesheet rule can outrank
+   regardless of specificity, so that path re-derives its own
+   contrast-aware values in JS instead. */
+/* Every value here blends against --ink/--bg (never against its own old
+   value on the same selector) — color-mix(--ink-dim: ...var(--ink-dim)...)
+   on :root[data-contrast="high"] would be a cyclic custom-property
+   reference (it's redefining --ink-dim partly in terms of --ink-dim on
+   the very same element), which CSS resolves to the guaranteed-invalid
+   value — i.e. --ink-dim would silently compute to nothing at all. Same
+   color-mix(ink, bg)/color-mix(ink, transparent) shapes the JS path
+   already uses for custom themes, so both paths land on equivalent
+   results without either one referencing itself. */
+:root[data-contrast="high"] {
+  --ink-dim: color-mix(in srgb, var(--ink) 88%, var(--bg) 12%);
+  --ink-faint: color-mix(in srgb, var(--ink) 70%, var(--bg) 30%);
+  --line: color-mix(in srgb, var(--ink) 45%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 60%, transparent);
+  --muted-led: color-mix(in srgb, var(--ink) 55%, var(--bg) 45%);
+}
+/* No neon: flat borders, no text-shadow/blur glow, quieter hash-stripe
+   accents — same components, different personality. Keyed off data-glow
+   (not just the labnotebook skin name) so a user-created custom theme with
+   its glow toggle off gets the exact same flattening treatment. */
+:root[data-skin="labnotebook"] .panel h2, :root[data-glow="off"] .panel h2,
+:root[data-skin="labnotebook"] .section-eyebrow, :root[data-glow="off"] .section-eyebrow,
+:root[data-skin="labnotebook"] .step-num, :root[data-glow="off"] .step-num { text-shadow: none; }
+:root[data-skin="labnotebook"] .panel h2::after, :root[data-glow="off"] .panel h2::after,
+:root[data-skin="labnotebook"] .section-eyebrow::after, :root[data-glow="off"] .section-eyebrow::after { opacity: 0.2; }
+:root[data-skin="labnotebook"] .card, :root[data-glow="off"] .card,
+:root[data-skin="labnotebook"] .card:hover, :root[data-glow="off"] .card:hover,
+:root[data-skin="labnotebook"] .card.status-active, :root[data-glow="off"] .card.status-active,
+:root[data-skin="labnotebook"] .card.status-active:hover, :root[data-glow="off"] .card.status-active:hover,
+:root[data-skin="labnotebook"] .empty-state, :root[data-glow="off"] .empty-state { box-shadow: none; }
+:root[data-skin="labnotebook"] .card:hover, :root[data-glow="off"] .card:hover { box-shadow: var(--glow-hover); }
+:root[data-skin="labnotebook"] .modal, :root[data-glow="off"] .modal,
+:root[data-skin="labnotebook"] .preview-panel, :root[data-glow="off"] .preview-panel { box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5); }
+:root[data-skin="labnotebook"] .btn-primary, :root[data-glow="off"] .btn-primary,
+:root[data-skin="labnotebook"] .btn-primary:hover, :root[data-glow="off"] .btn-primary:hover,
+:root[data-skin="labnotebook"] .btn:hover, :root[data-glow="off"] .btn:hover,
+:root[data-skin="labnotebook"] .step-num, :root[data-glow="off"] .step-num,
+:root[data-skin="labnotebook"] .chip-face, :root[data-glow="off"] .chip-face,
+:root[data-skin="labnotebook"] .chip-pin, :root[data-glow="off"] .chip-pin,
+:root[data-skin="labnotebook"] .chip-notch, :root[data-glow="off"] .chip-notch { box-shadow: none; }
+
+* { box-sizing: border-box; }
+/* The `hidden` attribute is only `display: none` from the UA stylesheet, so
+   ANY author rule that sets `display` on the same element silently beats it
+   — `.tag-filter-row { display: flex }` made a `hidden` tag grid render
+   anyway. `hidden` is used as a real toggle in several places now
+   (#tagFilterRow, #searchSuggest, .file-inline), so it wins here once
+   instead of needing a per-component override each time. */
+[hidden] { display: none !important; }
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, textarea, select { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* Baseline look for any plain text-ish input/textarea that isn't already
+   inside a more specific context (.field, .search-input, etc.) — without
+   this, a bare <input type="text"> falls back to the browser's native
+   control chrome, which reads as broken next to this site's deliberately
+   flat, glow-bordered form language. More specific rules defined later in
+   this file (.field input, .search-input, ...) still win on a same-
+   specificity tie since they come after this in source order. */
+input[type="text"], input[type="url"], input[type="number"], textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 14.5px; color: var(--ink);
+}
+/* No forced width here — .sort-select/.skin-select in the header rely on
+   their natural auto width; a bare <select> inside a grid (e.g. .two-col)
+   already stretches to fill its cell via the grid's own default
+   stretch behavior, so width:100% isn't needed to get that same result. */
+select {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 14.5px; color: var(--ink);
+}
+textarea { resize: vertical; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+h1 { font-family: var(--font-hud); font-weight: 800; letter-spacing: 0.01em; }
+p { margin: 0 0 0.8em; }
+.mono { font-family: var(--font-mono); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Alternating cyan/violet accent per card/panel — kept (it reads well and
+   matches the reference material's checkerboard panels), just no longer
+   paired with corner-bracket decorations or cut corners. */
+.hud-frame { --bracket: var(--cyan); }
+.hud-frame:nth-of-type(even) { --bracket: var(--orange); }
+
+/* ============ App sidebar (replaces the old top header) ============
+   Icon-only by design: no nav text is ever laid out and reserved — every
+   item is a small hand-drawn line-icon badge (currentColor stroke, so it
+   themes automatically), and its real label only exists as an
+   absolutely-positioned .icon-nav-label that appears on hover/focus. */
+.app-sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 64px; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 16px 0;
+  /* Deliberately no overflow-y here: setting it to anything but the
+     default "visible" also forces overflow-x to clip (a real CSS quirk —
+     "if one axis is visible and the other isn't, the visible one becomes
+     auto too"), which silently clipped every .icon-nav-label flyout since
+     they're positioned outside the sidebar's own 64px width. The icon
+     count here is small enough that vertical overflow isn't a real risk. */
+  border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-sidebar { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+body { padding-left: 64px; }
+
+.sidebar-divider { width: 28px; height: 1px; background: var(--line); flex-shrink: 0; }
+.sidebar-spacer { flex: 1; }
+.flyout-wrap { position: relative; display: flex; }
+#headerActions { display: flex; align-items: center; gap: 10px; }
+
+/* One shared component for every sidebar icon AND the section dot-rail's
+   dots (sectionrail.js) — same badge/hover-label language in both places
+   so the interaction reads as one system, not two. */
+.icon-nav-item {
+  position: relative; width: 40px; height: 40px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--surface-raised); color: var(--ink-dim);
+  text-decoration: none; cursor: pointer;
+  transition: transform 100ms ease-out, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.icon-nav-item svg { display: block; }
+.icon-nav-item:hover, .icon-nav-item:focus-visible, .icon-nav-item.active {
+  color: var(--cyan); border-color: var(--cyan);
+  box-shadow: 0 0 1px var(--cyan), 0 0 12px -3px var(--cyan);
+}
+.icon-nav-item:active { transform: scale(0.92); }
+.icon-nav-item.icon-danger:hover { color: var(--danger); border-color: var(--danger); box-shadow: none; }
+.icon-nav-item .chip { width: 14px; height: 14px; background: var(--orange); border-radius: 3px; box-shadow: 0 0 10px 1px color-mix(in srgb, var(--orange) 70%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .icon-nav-item .chip { animation: power-on 1.8s ease-out 1; }
+}
+@keyframes power-on {
+  0% { opacity: 0.15; box-shadow: none; }
+  35% { opacity: 1; box-shadow: 0 0 16px 4px color-mix(in srgb, var(--orange) 85%, transparent); }
+  100% { opacity: 1; box-shadow: 0 0 10px 1px color-mix(in srgb, var(--orange) 70%, transparent); }
+}
+
+.icon-nav-label {
+  position: absolute; left: calc(100% + 10px); top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); padding: 6px 10px; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--ink); pointer-events: none; z-index: 55;
+  opacity: 0; transition: opacity 140ms ease-out, transform 140ms ease-out;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.icon-nav-item:hover .icon-nav-label, .icon-nav-item:focus-visible .icon-nav-label {
+  opacity: 1; transform: translateY(-50%) translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-nav-label { transition: none; }
+}
+
+/* Generic flyout container — used for both the hamburger nav menu
+   (Guide/Parts/Themes/Import) and Settings (skin-select + theme-toggle).
+   Anchored to the top of its .flyout-wrap by default; Settings sits at
+   the bottom of the sidebar, so it gets .anchor-bottom to grow upward
+   instead of running off the bottom of the viewport. */
+.sidebar-flyout {
+  position: absolute; left: calc(100% + 10px); top: 0; z-index: 60;
+  background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg); padding: 8px; min-width: 210px;
+  display: none; flex-direction: column; gap: 2px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.sidebar-flyout.anchor-bottom { top: auto; bottom: 0; }
+.sidebar-flyout.open { display: flex; }
+.flyout-link {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 10px; border-radius: var(--radius-sm);
+  border: none; background: transparent; color: var(--ink); text-align: left;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.02em;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.flyout-link:hover { background: var(--surface-raised); color: var(--cyan); text-decoration: none; }
+.flyout-link svg { flex-shrink: 0; color: var(--ink-dim); }
+.flyout-link:hover svg { color: var(--cyan); }
+.settings-flyout-row { display: flex; align-items: center; gap: 10px; padding: 6px; }
+
+/* ============ Section dot-rail (public/js/sectionrail.js) ============
+   Built from every .panel.hud-frame > h2 already on the page — no new
+   per-page markup. Reuses .icon-nav-item/.icon-nav-label (same hover
+   language as the sidebar), just restyled small and round. */
+.section-rail {
+  position: fixed; left: 96px; top: 50%; transform: translateY(-50%);
+  z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+/* A faint connecting line behind the dots — without it, the rail reads
+   as a few stray dots floating near the sidebar rather than one distinct
+   navigator; this is what actually separates it visually, more than the
+   left-offset value on its own. */
+.section-rail::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+  background: var(--line); transform: translateX(-50%); z-index: -1;
+}
+.section-rail .icon-nav-item {
+  width: 10px; height: 10px; min-width: 0; padding: 0; border: none;
+  border-radius: 50%; background: var(--ink-faint); font-size: 0;
+  transition: transform 100ms ease-out, background 0.15s, box-shadow 0.15s, width 0.15s, height 0.15s;
+}
+.section-rail .icon-nav-item:hover { background: var(--cyan); box-shadow: 0 0 8px 2px var(--cyan); }
+.section-rail .icon-nav-item.active { background: var(--flow); box-shadow: 0 0 8px 2px var(--flow); width: 12px; height: 12px; }
+@media (max-width: 900px) {
+  .section-rail { display: none; }
+}
+
+/* ============ Buttons ============ */
+.btn {
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--surface-raised);
+  color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; line-height: 1;
+  transition: transform 100ms ease-out, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+/* Same restraint as .card:hover — the border-color change is what signals
+   hover; the glow is a hint, not the signal. */
+.btn:hover { border-color: var(--cyan); color: var(--ink); text-decoration: none; box-shadow: 0 0 1px var(--cyan), 0 0 9px -4px var(--cyan); }
+.btn:active { transform: scale(0.96); }
+.btn-primary { background: var(--orange); border-color: var(--orange); color: #180019; font-weight: 600; box-shadow: 0 0 1px var(--orange), 0 0 16px -4px var(--orange); }
+.btn-primary:hover { background: color-mix(in srgb, var(--orange) 85%, white 15%); border-color: var(--orange); box-shadow: 0 0 1px var(--orange), 0 0 18px -5px var(--orange); }
+.btn-ghost { background: transparent; }
+.btn-danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.btn-danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); color: var(--danger); box-shadow: none; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:disabled:active { transform: none; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn svg { display: block; flex-shrink: 0; }
+
+.theme-toggle, .contrast-toggle {
+  width: 38px; height: 38px; padding: 0; flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink-dim);
+  cursor: pointer; font-size: 16px; line-height: 1;
+  transition: transform 100ms ease-out, border-color 0.15s, color 0.15s;
+}
+.theme-toggle::before { content: "\263E"; } /* moon */
+[data-theme="light"] .theme-toggle::before { content: "\2600"; } /* sun */
+.theme-toggle:hover { color: var(--orange); border-color: var(--orange-dim); }
+.theme-toggle:active, .contrast-toggle:active { transform: scale(0.88); }
+.contrast-toggle::before { content: "\25D0"; } /* half-filled circle */
+.contrast-toggle:hover { color: var(--cyan); border-color: var(--cyan); }
+[data-contrast="high"] .contrast-toggle { color: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 1px var(--cyan), 0 0 10px -3px var(--cyan); }
+
+/* ============ Circuit-trace divider (signature element) ============ */
+.trace {
+  height: 18px; margin: 40px 0 32px; position: relative;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 24px);
+  background-position: center;
+  background-size: 24px 1px;
+  background-repeat: repeat-x;
+  scroll-margin-top: 20px; /* breathing room above — no more sticky top header to clear */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.trace::before, .trace::after {
+  content: ""; position: absolute; top: 50%; width: 5px; height: 5px;
+  transform: translateY(-50%) rotate(45deg);
+}
+.trace::before { left: 0; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+.trace::after { right: 0; background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+.trace[data-label]::before { content: attr(data-label); left: 0; width: auto; height: auto;
+  background: var(--bg); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); transform: translateY(-50%);
+  padding-right: 12px; box-shadow: none;
+  /* .trace::before's box-shadow (sized for a tiny 5px dot) isn't reset by
+     anything above, so it was leaking onto this much bigger text box —
+     rendering as a glowing rectangle around the label, i.e. a "border"
+     nobody asked for. */
+}
+/* Flattened along with everything else: a glowing end-dot with no
+   function (doesn't link anywhere, doesn't indicate anything) read as
+   leftover decoration once the rest of the page stopped glowing. */
+.trace[data-label]::after { display: none; }
+/* Visible by default (graceful if JS never enhances it); trace.js opts an
+   element into the hidden-then-reveal-on-scroll treatment via .will-reveal.
+   Opacity, not clip-path/transform: those are geometric and can make
+   IntersectionObserver see a clipped-to-zero element as never intersecting. */
+.trace.will-reveal { opacity: 0; transition: opacity 700ms ease-out; }
+.trace.will-reveal.revealed { opacity: 1; }
+
+/* ============ Status gauge (replaces the old flat LED dot) ============ */
+.gauge {
+  --status-color: var(--muted-led);
+  width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; position: relative;
+  border: 1.5px solid color-mix(in srgb, var(--status-color) 55%, var(--line) 45%);
+  display: inline-block;
+}
+.gauge::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%;
+  background: var(--status-color); box-shadow: 0 0 6px 1px color-mix(in srgb, var(--status-color) 70%, transparent);
+}
+.gauge-planning { --status-color: var(--amber); }
+.gauge-active { --status-color: var(--flow); }
+.gauge-done { --status-color: var(--green); }
+.gauge-archived { --status-color: var(--muted-led); }
+.gauge-archived::after { box-shadow: none; }
+.status-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-dim); }
+.status-pill { display: inline-flex; align-items: center; gap: 8px; position: relative; align-self: flex-start; }
+
+/* ============ Toolbar / filters ============ */
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+/* The wrapper owns the flex sizing so the tag-suggestion dropdown can be
+   absolutely positioned against the input's box. */
+.search-wrap { position: relative; flex: 1; min-width: 200px; display: flex; }
+.search-input {
+  flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--ink); font-size: 14px;
+}
+.search-input:focus-visible { outline-offset: 0; }
+.search-suggest {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20;
+  background: var(--surface-raised); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); padding: 4px; box-shadow: var(--glow-hover);
+}
+.search-suggest-label {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint); padding: 6px 8px 4px;
+}
+.search-suggest-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 8px; border: none; background: none; cursor: pointer;
+  text-align: left; border-radius: 5px; color: var(--ink);
+  font-family: inherit; font-size: 13.5px;
+}
+.search-suggest-item:hover, .search-suggest-item.active {
+  background: color-mix(in srgb, var(--orange) 14%, transparent); color: var(--orange);
+}
+.search-suggest-n { flex: none; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-faint); }
+.chip-group {
+  position: relative; display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.chip-indicator {
+  position: absolute; top: 3px; left: 3px; height: calc(100% - 6px); width: 0;
+  background: color-mix(in srgb, var(--orange) 16%, transparent);
+  border: 1px solid var(--orange); border-radius: 5px; z-index: 0;
+}
+.chip-filter {
+  position: relative; z-index: 1;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  padding: 7px 12px; border: none;
+  background: transparent; color: var(--ink-dim); cursor: pointer;
+  transition: color 0.15s;
+}
+.chip-filter.active { color: var(--orange); }
+
+.sort-select {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px; color: var(--ink); font-size: 13px; font-family: var(--font-mono); cursor: pointer;
+}
+
+/* Collapsible: the full chip grid is behind the "Tags" toggle, and the head
+   row always shows the selected ones — a collapsed section must never hide
+   an active filter. */
+.tag-filter { margin: -8px 0 24px; }
+.tag-filter-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tag-toggle {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-dim);
+  background: none; border: none; padding: 6px 2px; cursor: pointer;
+}
+.tag-toggle:hover { color: var(--cyan); }
+.tag-toggle svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.tag-filter.open .tag-toggle { color: var(--ink); }
+.tag-filter.open .tag-toggle svg { transform: rotate(90deg); }
+.tag-toggle-count { color: var(--ink-faint); letter-spacing: 0.04em; }
+.tag-selected-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-selected-row .tag-chip::after { content: "×"; margin-left: 7px; opacity: 0.7; }
+.tag-clear {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-faint);
+  background: none; border: none; padding: 5px 4px; cursor: pointer;
+}
+.tag-clear:hover { color: var(--danger); }
+.tag-filter-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 2px; }
+.tag-chip {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-dim); border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 11px;
+  background: var(--surface); cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.tag-chip:hover { border-color: var(--orange-dim); color: var(--ink); }
+.tag-chip.active { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
+
+/* ============ Project grid / cards ============ */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.card {
+  position: relative;
+  background: var(--surface); border: 1.5px solid var(--bracket);
+  border-radius: var(--radius-lg);
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 0 1px var(--bracket), 0 0 16px -6px var(--bracket);
+  transition: border-color 0.15s, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+/* Hover glow is deliberately a small step up from rest (16px/-6px), not a
+   bloom: same -6px shrink, just a slightly wider blur. An earlier
+   26px/-4px lit the whole gap between cards. */
+.card:hover { transform: translateY(-3px); box-shadow: 0 0 1px var(--bracket), 0 0 20px -6px var(--bracket), var(--glow-hover); }
+.card:active { transform: translateY(-1px) scale(0.99); }
+.card.status-active { border-color: var(--flow); box-shadow: 0 0 1px var(--flow), 0 0 16px -6px var(--flow); }
+.card.status-active:hover { box-shadow: 0 0 1px var(--flow), 0 0 20px -6px var(--flow), var(--glow-hover); }
+.card-media {
+  aspect-ratio: 16/9; background: var(--surface-raised); overflow: hidden;
+  position: relative; border-bottom: 1px solid var(--line);
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-media .placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 14px 14px; color: var(--ink-faint);
+}
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-title { font-family: var(--font-hud); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.card-title a { color: var(--ink); }
+.card-tagline { color: var(--ink-dim); font-size: 14px; margin: 0; flex: 1; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-dim); border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 9px;
+}
+.card-meta {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint);
+  display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px;
+}
+
+/* There used to be a .flow-ring here: a ring of light traveling around an
+   active card's whole border, playing on hover. Removed outright, no toggle
+   — it already got scoped down once (from looping constantly on every
+   active card to hover-only) before being cut entirely. An animated border
+   on the one element you're pointing at is motion you can't look away from,
+   and the card grid is the first thing on the page. An active card still
+   reads as active from its green border + gauge, which never depended on
+   the animation. Don't reintroduce it; --flow itself is still in use for
+   powered circuit wires and the section rail's active dot. */
+
+.empty-state {
+  text-align: center; padding: 80px 20px; color: var(--ink-dim); border: 1.5px dashed var(--bracket);
+  background: var(--surface); box-shadow: 0 0 20px -10px var(--bracket);
+}
+.empty-state h2 { color: var(--ink); margin-bottom: 8px; }
+
+/* ============ Project detail ============ */
+.project-head { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; margin: 28px 0 8px; }
+.project-head h1 { font-size: 30px; margin-bottom: 8px; }
+.project-tagline { color: var(--ink-dim); font-size: 16px; margin-bottom: 12px; }
+.project-cover { width: 100%; border: 1px solid var(--line); margin-top: 20px; max-height: 420px; object-fit: cover; border-radius: var(--radius-lg); }
+
+/* Sections used to be individually boxed (full border + glow) — simplified
+   to a plain divider line between consecutive sections instead, after
+   "instead of full borders u can put a straight line between sectors
+   which looks cleaner." No card background either: content sits directly
+   on the page background now, closer to a technical document than a
+   stack of raised cards. */
+.panel { padding: 24px 0; scroll-margin-top: 20px; }
+.panel + .panel { margin-top: 8px; border-top: 1px solid var(--bracket); padding-top: 28px; }
+.panel h2 {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--bracket); margin-bottom: 18px; text-shadow: 0 0 8px var(--bracket);
+}
+.panel h2::after {
+  content: ""; flex: 1; height: 1px; align-self: center;
+  background: var(--bracket);
+  opacity: 0.45;
+}
+.description-text { white-space: pre-wrap; color: var(--ink); }
+
+table.bom { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.bom th {
+  text-align: left; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-faint); border-bottom: 1px solid var(--line); padding: 0 10px 10px 0;
+}
+table.bom td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.bom tr:last-child td { border-bottom: none; }
+table.bom .qty { font-family: var(--font-mono); color: var(--ink-dim); white-space: nowrap; }
+table.bom tbody tr { cursor: pointer; }
+table.bom tbody tr:hover td { background: var(--surface-raised); }
+
+.circuit-svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; overflow: visible; }
+.circuit-wire { stroke: var(--line-strong); stroke-width: 2; transition: stroke 0.2s ease-out; }
+.circuit-wire-powered { stroke: var(--flow); }
+.circuit-node circle {
+  fill: var(--surface-raised); stroke: var(--line-strong); stroke-width: 1.5;
+  transition: stroke 0.2s ease-out, fill 0.2s ease-out;
+}
+.circuit-node-power circle { stroke: var(--orange); }
+.circuit-node-output circle { stroke: var(--cyan); }
+.circuit-node-powered circle { fill: color-mix(in srgb, var(--flow) 22%, var(--surface-raised)); stroke: var(--flow); }
+.circuit-node-glyph {
+  font-size: 16px; fill: var(--ink); pointer-events: none; font-family: var(--font-mono);
+}
+.circuit-node-label {
+  font-size: 11px; fill: var(--ink-dim); font-family: var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.04em; pointer-events: none;
+}
+.circuit-node-switch { cursor: pointer; }
+.circuit-node-switch:hover circle { stroke: var(--cyan); }
+.circuit-node-switch.circuit-node-on circle { stroke: var(--flow); }
+.circuit-hint { margin-top: 12px; text-align: center; }
+
+.material-popover {
+  position: fixed; display: none; flex-direction: column; gap: 8px;
+  z-index: 60; padding: 14px; min-width: 200px;
+  background: var(--surface); border: 1.5px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 1px var(--cyan), 0 0 24px -8px var(--cyan), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  transform-origin: top left;
+}
+.material-popover-name {
+  font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 2px;
+}
+.material-popover-thumb {
+  width: 100%; max-height: 120px; object-fit: contain;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--bg);
+}
+.material-popover-btn { width: 100%; justify-content: center; }
+
+.steps { display: flex; flex-direction: column; gap: 22px; }
+.step { display: grid; grid-template-columns: 20px 40px 1fr; gap: 16px; }
+.step-drag-handle {
+  align-self: start; margin-top: 2px; width: 20px; height: 34px;
+  background: none; border: none; color: var(--ink-faint); cursor: grab;
+  font-size: 16px; line-height: 1; padding: 0; touch-action: none;
+}
+.step-drag-handle:hover { color: var(--ink-dim); }
+.step-dragging { cursor: grabbing; }
+.step-dragging .step-drag-handle { cursor: grabbing; color: var(--orange); }
+.step-check { position: relative; display: inline-flex; cursor: pointer; margin-top: 2px; width: 34px; height: 34px; }
+.step-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.step-num {
+  font-family: var(--font-mono); font-weight: 600; color: var(--orange); font-size: 15px;
+  border: 1.5px solid var(--orange); text-shadow: 0 0 6px var(--orange);
+  box-shadow: 0 0 1px var(--orange), 0 0 10px -3px var(--orange);
+  border-radius: 7px; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.step-num-done {
+  background: var(--flow); color: var(--bg); border-color: var(--flow);
+  text-shadow: none; box-shadow: none;
+}
+.step-title { font-weight: 600; margin-bottom: 6px; transition: color 0.2s; }
+.step-content { color: var(--ink); }
+.step-content-text { white-space: pre-wrap; margin-bottom: 10px; }
+.step-content-text:last-child { margin-bottom: 0; }
+.step-done .step-title, .step-done .step-content-text {
+  text-decoration: line-through; color: var(--ink-faint);
+}
+
+.step-images { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.step-image-item { position: relative; }
+.step-image { display: block; max-width: 260px; max-height: 200px; border: 1px solid var(--line); border-radius: 8px; }
+.step-image-download {
+  position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; opacity: 0; transition: opacity 0.15s; text-decoration: none;
+}
+.step-image-item:hover .step-image-download { opacity: 1; }
+
+/* ============ Code blocks — VS Code Dark+-ish, own scrollbar, same in
+   both themes (a code editor is dark regardless of page theme) ============ */
+.code-block {
+  margin: 6px 0 10px; border-radius: 8px; overflow: hidden;
+  background: #1e1e1e; border: 1px solid var(--line);
+}
+.code-block-bar {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #9d9d9d; background: #252526; padding: 5px 12px; border-bottom: 1px solid #333;
+}
+.code-block pre {
+  margin: 0; padding: 12px 14px; overflow: auto; max-height: 360px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: #d4d4d4;
+}
+.tok-comment { color: #6a9955; }
+.tok-string { color: #ce9178; }
+.tok-number { color: #b5cea8; }
+.tok-keyword { color: #569cd6; }
+
+/* ============ Project gallery — 1:1 drag, momentum, dot indicators ============ */
+.gallery { position: relative; margin-top: 20px; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line); touch-action: pan-y; }
+.gallery-track { display: flex; }
+.gallery-slide { flex: 0 0 100%; aspect-ratio: 16/9; }
+.gallery-slide img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+.gallery-dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.gallery-dot { width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; background: rgba(255, 255, 255, 0.4); cursor: pointer; }
+.gallery-dot.active { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+
+.qa-item { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.qa-item:last-child { border-bottom: none; }
+.qa-q { font-weight: 600; margin-bottom: 6px; }
+.qa-q::before { content: "Q · "; color: var(--orange); font-family: var(--font-mono); }
+.qa-a { color: var(--ink-dim); }
+.qa-a::before { content: "A · "; color: var(--cyan); font-family: var(--font-mono); }
+
+.notes-list { display: flex; flex-direction: column; gap: 10px; }
+.note-item {
+  background: var(--surface-raised); border-left: 2px solid var(--amber);
+  padding: 10px 14px; white-space: pre-wrap;
+}
+.prompt-block { position: relative; }
+.prompt-block .note-item { padding-right: 70px; } /* room for the button so it never overlaps the last line */
+.copy-prompt-btn {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-dim);
+  cursor: pointer; transition: color 0.15s, border-color 0.15s, transform 100ms ease-out;
+}
+.copy-prompt-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+.copy-prompt-btn:active { transform: scale(0.94); }
+.copy-prompt-btn.copied { color: var(--flow); border-color: var(--flow); }
+
+/* Flattened along with .panel: a filled rounded chip per row read as the
+   same "boxed card" look that got removed everywhere else — replaced
+   with a plain divided list, no fill/radius. */
+.links-list, .files-list { display: flex; flex-direction: column; }
+.link-item, .file-item {
+  display: flex; align-items: center; gap: 10px; font-size: 14.5px;
+  padding: 10px 2px;
+}
+.link-item:not(:last-child) { border-bottom: 1px solid var(--line); }
+.link-item::before { content: "→"; color: var(--cyan); font-family: var(--font-mono); }
+
+/* A file row is three affordances plus a drawer: a chevron that expands the
+   file inline under its own name, the filename itself (popup preview), and a
+   separate ⬇ download — the same split step images already use
+   (.step-image-download). .file-row is the outer wrapper (head + drawer), so
+   the divider lives there and .file-row-head is the actual flex row. */
+.file-row:not(:last-child) { border-bottom: 1px solid var(--line); }
+.file-row-head { display: flex; align-items: center; gap: 6px; }
+.file-expand {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px;
+  padding: 0; background: none; border: none; cursor: pointer;
+  color: var(--ink-faint); border-radius: var(--radius-sm);
+}
+.file-expand:hover { color: var(--cyan); background: var(--surface-raised); }
+.file-expand svg { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.file-row.open .file-expand { color: var(--cyan); }
+.file-row.open .file-expand svg { transform: rotate(90deg); }
+.file-item {
+  flex: 1; min-width: 0; background: none; border: none; color: var(--ink);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.file-item::before { content: "▤"; color: var(--orange); flex: none; }
+.file-item:hover { color: var(--cyan); }
+.file-item:hover::before { color: var(--cyan); }
+.file-download {
+  flex: none; color: var(--ink-faint); font-size: 15px; line-height: 1;
+  padding: 8px; border-radius: var(--radius-sm); text-decoration: none;
+}
+.file-download:hover { color: var(--orange); background: var(--surface-raised); text-decoration: none; }
+
+/* The inline view. Capped + scrollable rather than growing without limit:
+   a 900-line README would otherwise push the rest of the file list (and the
+   sections below it) miles down the page. Same reasoning as .code-block's
+   own max-height, which is why the block inside is uncapped — one scrollbar
+   on the drawer, not two nested ones. */
+.file-inline {
+  max-height: 60vh; overflow: auto;
+  padding: 2px 2px 14px 28px; border-left: 1px solid var(--bracket);
+  margin: 0 0 8px 10px;
+}
+.file-inline .code-block { margin: 0; }
+.file-inline .code-block pre { max-height: none; }
+.file-inline .preview-stl { height: 320px; min-height: 0; }
+.file-inline .preview-media { height: auto; }
+.file-inline .preview-media img, .file-inline .preview-media video { max-height: 50vh; }
+.file-inline .preview-empty { padding: 12px 2px; text-align: left; }
+
+.tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+
+.parts-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.parts-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface-raised); border-left: 2px solid var(--cyan);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+}
+.parts-row.added { opacity: 0.55; border-left-color: var(--line-strong); }
+.parts-row input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; flex: none; }
+.parts-row-main { flex: 1; min-width: 0; }
+.parts-row-name { font-weight: 500; }
+.parts-row-meta { font-size: 12.5px; color: var(--ink-dim); margin-top: 2px; }
+
+#builtinThemeList .parts-row, #customThemeList .parts-row { flex-wrap: wrap; }
+.theme-swatch { display: flex; gap: 3px; flex: none; }
+.theme-swatch span { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); }
+.theme-row-btn { flex: none; font-size: 12px; padding: 8px 10px; }
+.theme-row-active { border-left-color: var(--flow); }
+.parts-row-meta a { color: var(--cyan); }
+.parts-row-del {
+  background: none; border: none; color: var(--ink-faint); cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 4px; flex: none;
+}
+.parts-row-del:hover { color: var(--danger); }
+.parts-row-thumb {
+  width: 40px; height: 40px; flex: none; object-fit: cover;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+}
+.parts-row-add-image, .parts-row-add-pinout {
+  flex: none; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-dim); background: none;
+  border: 1px dashed var(--line); border-radius: var(--radius-sm);
+  padding: 8px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+}
+.parts-row-add-image:hover, .parts-row-add-pinout:hover { color: var(--cyan); border-color: var(--cyan); }
+.parts-empty { color: var(--ink-faint); font-size: 13.5px; padding: 6px 2px; }
+.inventory-toolbar { display: flex; gap: 10px; margin-bottom: 12px; }
+.inventory-toolbar input[type="text"] { flex: 1; }
+.buylist-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.buylist-select-all {
+  display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink-dim); cursor: pointer;
+}
+.buylist-select-all input { cursor: pointer; width: 16px; height: 16px; }
+.parts-row-undo {
+  flex: none; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-dim); background: none;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 6px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+}
+.parts-row-undo:hover { color: var(--cyan); border-color: var(--cyan); }
+.parts-row-usedin { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+.parts-row-usedin a { color: var(--cyan); }
+.parts-row-edit {
+  flex: none; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink-dim); background: none;
+  border: 1px dashed var(--line); border-radius: var(--radius-sm);
+  padding: 8px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s;
+}
+.parts-row-edit:hover { color: var(--cyan); border-color: var(--cyan); }
+.parts-row-editform { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.parts-row-editform .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.parts-row-editform-actions { display: flex; gap: 8px; }
+.parts-row-editform-actions .btn { padding: 7px 12px; font-size: 12px; }
+.buylist-add-row { display: flex; gap: 10px; margin-top: 10px; }
+.bulk-add-example {
+  font-size: 12px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 10px 12px; margin: 0 0 14px; white-space: pre;
+}
+#bulkAddText { margin-bottom: 12px; }
+#bulkAddDropzone { margin-bottom: 4px; }
+
+footer.site-footer {
+  text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint);
+  padding: 50px 24px 60px;
+}
+
+/* ============ Modal (import) ============ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(2, 3, 5, 0.75); display: none;
+  backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  opacity: 0;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1.5px solid var(--cyan);
+  border-radius: var(--radius-lg);
+  max-width: 460px; width: 100%; padding: 26px;
+  max-height: calc(100vh - 40px); overflow-y: auto;
+  box-shadow: 0 0 1px var(--cyan), 0 0 30px -6px var(--cyan), 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  transform: scale(0.94);
+}
+.modal h3 { margin-bottom: 6px; }
+.modal p.hint { color: var(--ink-dim); font-size: 13.5px; margin-bottom: 18px; }
+.dropzone {
+  border: 1px dashed var(--line); padding: 34px 18px;
+  text-align: center; color: var(--ink-dim); font-size: 13.5px; cursor: pointer; margin-bottom: 16px;
+}
+.dropzone.drag { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 8%, transparent); }
+.modal-msg { font-size: 13.5px; margin-top: 10px; }
+.modal-msg.error { color: var(--danger); }
+.modal-msg.ok { color: var(--green); }
+.modal-msg div { padding: 3px 0; font-family: var(--font-mono); font-size: 12.5px; }
+.modal-msg div.ok { color: var(--green); }
+.modal-msg div.error { color: var(--danger); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+/* ============ Theme creator modal ============ */
+.theme-color-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 4px 0 16px; }
+.theme-color-row label {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.theme-color-row input[type="color"] {
+  width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 6px;
+  background: none; cursor: pointer;
+}
+.theme-glow-toggle {
+  display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-dim);
+  margin-bottom: 16px; cursor: pointer;
+}
+.theme-glow-toggle input { cursor: pointer; }
+/* A theme's optional full-page texture — injected by theme.js only when a
+   theme actually provides one; kept deliberately subtle (fixed, low
+   opacity, behind everything) after the earlier grid-background pass
+   taught the lesson that a busy backdrop reads as generic, not deliberate. */
+#custom-theme-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  opacity: 0.14;
+}
+.theme-preview-card { border-radius: 10px; padding: 16px; margin-bottom: 16px; border: 1px solid; }
+.theme-preview-badge {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; display: inline-block; margin-bottom: 8px; border: 1px solid;
+}
+.theme-preview-title { font-weight: 600; margin-bottom: 12px; }
+.theme-preview-btn {
+  font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 8px 14px; border-radius: 6px; border: none; cursor: pointer;
+}
+
+/* ============ Form (new / edit project) ============ */
+.field { margin-bottom: 18px; }
+.field label { display: block; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-dim); margin-bottom: 7px; }
+.field input[type="text"], .field input[type="url"], .field input[type="file"], .field textarea, .field select {
+  width: 100%; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px; font-size: 14.5px; color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.field .hint { color: var(--ink-faint); font-size: 12px; margin-top: 6px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+.repeat-row {
+  border: 1px solid var(--line); padding: 14px; margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised); position: relative;
+}
+.repeat-row .remove-row {
+  position: absolute; top: -10px; right: -10px; width: 22px; height: 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 50%;
+  color: var(--ink-faint); cursor: pointer; font-size: 14px; line-height: 1;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.repeat-row .remove-row:hover { color: var(--danger); }
+.row-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.add-row-btn { width: 100%; }
+
+.existing-thumb { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12.5px; color: var(--ink-dim); }
+.existing-thumb img { width: 44px; height: 44px; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; }
+.existing-thumb-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.existing-thumb-list .existing-thumb { margin-top: 0; position: relative; }
+.existing-thumb-list .existing-thumb .remove-row { position: absolute; top: -8px; right: -8px; }
+
+.form-actions { display: flex; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.form-msg { margin-top: 14px; font-size: 13.5px; }
+.form-msg.error { color: var(--danger); }
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--orange); text-shadow: 0 0 8px var(--orange); margin-bottom: 14px;
+}
+.section-eyebrow::after {
+  content: ""; flex: 1; height: 1px;
+  background: var(--orange);
+  opacity: 0.4;
+}
+
+/* ============ File preview (public/js/filepreview.js) ============
+   Borrows .modal's look and its spring choreography, but is its own
+   component because it has window chrome and two sizes: a centered
+   popup and an .expanded state that fills the viewport. z-index 80 sits
+   above the sidebar/flyouts (40/60) and below the lightbox (100). */
+.preview-overlay {
+  position: fixed; inset: 0; z-index: 80; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(2, 3, 5, 0.75); opacity: 0;
+  backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+}
+.preview-overlay.open { display: flex; }
+.preview-panel {
+  display: flex; flex-direction: column; overflow: hidden;
+  width: min(860px, 100%); max-height: min(70vh, 100%);
+  background: var(--surface); border: 1.5px solid var(--cyan);
+  border-radius: var(--radius-lg); transform: scale(0.94);
+  box-shadow: 0 0 1px var(--cyan), 0 0 30px -6px var(--cyan), 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  transition: width 220ms cubic-bezier(0.23, 1, 0.32, 1), max-height 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Resizing a panel that's already on screen — a transition, not a
+   spring: the spring is for the entrance, this is a size change. */
+.preview-panel.expanded { width: 100%; max-height: 100%; height: 100%; }
+
+.preview-bar {
+  display: flex; align-items: center; gap: 12px; flex: none;
+  padding: 10px 12px; border-bottom: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+.preview-title {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--ink);
+}
+.preview-actions { display: flex; gap: 8px; flex: none; }
+.preview-btn { padding: 6px 10px; font-size: 11px; }
+.preview-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 18px; }
+/* .code-block pre caps at 360px for inline step content; in here the
+   panel is the scroll container, so let code fill the space instead. */
+.preview-body .code-block { margin: 0; }
+.preview-body .code-block pre { max-height: none; }
+
+.preview-empty { color: var(--ink-dim); font-size: 14px; padding: 20px 2px; text-align: center; }
+.preview-caption { color: var(--ink-faint); font-family: var(--font-mono); font-size: 11.5px; text-align: center; margin-top: 8px; }
+.preview-text { margin: 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--ink); }
+.preview-media { display: flex; align-items: center; justify-content: center; height: 100%; }
+.preview-media img, .preview-media video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.preview-stl { display: flex; flex-direction: column; height: 100%; min-height: 260px; }
+.preview-stl canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+
+.preview-table-wrap { overflow: auto; }
+.preview-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.preview-table th, .preview-table td {
+  text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.preview-table th {
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-dim); position: sticky; top: 0; background: var(--surface);
+}
+.preview-table tbody tr:hover td { background: var(--surface-raised); }
+
+.md-body { font-size: 14.5px; line-height: 1.62; color: var(--ink); }
+.md-body .md-h { margin: 18px 0 8px; line-height: 1.3; }
+.md-body .md-h:first-child { margin-top: 0; }
+.md-body h2.md-h { font-size: 19px; }
+.md-body h3.md-h { font-size: 16.5px; }
+.md-body h4.md-h, .md-body h5.md-h, .md-body h6.md-h { font-size: 14.5px; color: var(--ink-dim); }
+.md-body p { margin: 0 0 10px; }
+.md-body ul, .md-body ol { margin: 0 0 10px; padding-left: 22px; }
+.md-body li { margin: 3px 0; }
+.md-body blockquote {
+  margin: 0 0 10px; padding: 6px 12px;
+  border-left: 2px solid var(--orange); color: var(--ink-dim);
+}
+.md-body hr { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+.md-body .md-code {
+  font-family: var(--font-mono); font-size: 12.5px;
+  background: var(--surface-raised); padding: 1px 5px; border-radius: 4px;
+}
+.md-body a { color: var(--cyan); }
+
+/* ============ Lightbox ============ */
+.zoomable { cursor: zoom-in; }
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(2, 3, 5, 0); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+  cursor: zoom-out;
+}
+.lightbox-overlay.open { display: flex; }
+.lightbox-img {
+  max-width: 90vw; max-height: 90vh; object-fit: contain;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+  touch-action: none; cursor: grab; user-select: none; opacity: 0;
+}
+
+/* ============ 3D hero chip (homepage only) ============ */
+.hero3d {
+  display: flex; justify-content: center; align-items: center;
+  height: 180px; margin: 4px 0 8px; cursor: grab; touch-action: none;
+}
+.hero3d.grabbing { cursor: grabbing; }
+
+/* STL hero — same 180px band the chip occupies so swapping one for the
+   other doesn't shift the toolbar. Face colour comes from --orange inside
+   stlview.js's draw(), so it tracks the theme with no extra plumbing. */
+.hero-stl { display: flex; flex-direction: column; align-items: center; margin: 4px 0 8px; }
+.hero-stl-canvas {
+  width: 240px; height: 180px; display: block;
+  transition: width 260ms cubic-bezier(0.23, 1, 0.32, 1), height 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Expands in place, pushing the toolbar and grid down, rather than opening
+   an overlay — the canvas is in the document flow, so height is all it takes. */
+.hero-stl.expanded .hero-stl-canvas { width: min(100%, 820px); height: 560px; }
+.hero-stl-bar { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.hero-stl-name { font-size: 11px; color: var(--ink-faint); }
+.hero-stl-name a { color: var(--cyan); }
+/* Bordered, not bare glyphs — the first version was invisible enough that
+   the upload button couldn't be found at all. */
+.hero-stl-btn {
+  background: var(--surface); border: 1px solid var(--line); cursor: pointer;
+  padding: 3px 7px; color: var(--ink-dim); line-height: 1;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  border-radius: var(--radius-sm);
+}
+.hero-stl-btn:hover { color: var(--cyan); background: var(--surface-raised); }
+.hero3d-scene { width: 160px; height: 160px; perspective: 800px; }
+.hero3d-chip { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; }
+.chip-face {
+  position: absolute; box-sizing: border-box;
+  background: linear-gradient(135deg, var(--surface-raised), var(--surface));
+  border: 1px solid var(--orange); box-shadow: 0 0 10px -2px var(--orange);
+}
+.chip-face.top, .chip-face.bottom { width: 130px; height: 90px; left: 15px; top: 35px; }
+.chip-face.top { transform: rotateX(90deg) translateZ(20px); box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4); }
+.chip-face.bottom { transform: rotateX(-90deg) translateZ(20px); }
+.chip-face.front, .chip-face.back {
+  width: 130px; height: 40px; left: 15px; top: 60px;
+  display: flex; align-items: flex-start; justify-content: space-evenly; gap: 4px; padding-top: 40px;
+  overflow: visible;
+}
+.chip-face.front { transform: translateZ(20px); }
+.chip-face.back { transform: rotateY(180deg) translateZ(20px); }
+.chip-face.left, .chip-face.right { width: 40px; height: 40px; left: 60px; top: 60px; }
+.chip-face.left { transform: rotateY(-90deg) translateZ(65px); }
+.chip-face.right { transform: rotateY(90deg) translateZ(65px); }
+.chip-notch {
+  position: absolute; width: 12px; height: 12px;
+  left: 69px; top: 74px; transform: translateZ(21px) rotate(45deg);
+  background: var(--cyan); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--cyan) 70%, transparent);
+}
+.chip-pin { width: 8px; height: 14px; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); flex-shrink: 0; }
+/* A theme's own custom heroModel shape (public/js/theme.js's
+   renderHeroModel()) — deliberately its own class, not .chip-face, so
+   none of the .chip-face.front/back/left/right/etc rules above can ever
+   bleed into a theme-supplied face. Size/position/rotation/color all
+   come from inline style per face. */
+.hero-model-face { position: absolute; left: 50%; top: 50%; box-sizing: border-box; }
+
+/* ============ Light theme: same colors/shapes, no blur ============
+   A blurred glow reads as light spilling into dark air — there's no "air"
+   to spill into on a light canvas, so it just looks smudged. Light mode
+   keeps every accent color and shape above, just as crisp 1-2px outlines
+   instead of soft light. */
+[data-theme="light"] .panel h2,
+[data-theme="light"] .section-eyebrow,
+[data-theme="light"] .step-num { text-shadow: none; }
+[data-theme="light"] .chip-notch { filter: none; }
+[data-theme="light"] .card { box-shadow: 0 0 0 1px var(--bracket); }
+[data-theme="light"] .card:hover { box-shadow: 0 0 0 1.5px var(--bracket), var(--glow-hover); }
+[data-theme="light"] .card.status-active { box-shadow: 0 0 0 1px var(--flow); }
+[data-theme="light"] .card.status-active:hover { box-shadow: 0 0 0 1.5px var(--flow), var(--glow-hover); }
+[data-theme="light"] .modal,
+[data-theme="light"] .preview-panel { box-shadow: 0 0 0 1px var(--cyan), 0 24px 60px -20px rgba(20, 8, 28, 0.3); }
+[data-theme="light"] .btn:hover { box-shadow: 0 0 0 1px var(--cyan); }
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-primary:hover { box-shadow: none; }
+[data-theme="light"] .step-num { box-shadow: none; }
+[data-theme="light"] .chip-face { box-shadow: none; }
+[data-theme="light"] .chip-pin { box-shadow: none; }
+[data-theme="light"] .empty-state { box-shadow: none; }
+
+/* ============ Reduced motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn { transition: none; }
+  .card:hover, .card:active, .btn:active { transform: none; }
+  .trace.will-reveal { opacity: 1 !important; transition: none; }
+  .file-expand svg, .tag-toggle svg { transition: none; }
+  .hero-stl-canvas { transition: none; }
+  .hero3d { cursor: default; }
+}
